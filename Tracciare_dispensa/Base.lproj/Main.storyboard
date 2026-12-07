@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+    <device id="retina6_1" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="tne-QT-ifu">
+            <objects>
+                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="Tracciare_dispensa" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="LOGIN" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rPx-e5-5Js">
+                                <rect key="frame" x="0.0" y="176" width="414" height="71.5"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="21"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="ez2-ur-oMm">
+                                <rect key="frame" x="41.5" y="315" width="331" height="28.5"/>
+                                <nil key="textColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                                <connections>
+                                    <action selector="psw_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="qJk-cQ-ULa"/>
+                                </connections>
+                            </textField>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HCp-xd-WzD">
+                                <rect key="frame" x="41.5" y="395" width="331" height="28.5"/>
+                                <color key="backgroundColor" red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="23"/>
+                                <state key="normal" title="DO LOGIN">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                                <connections>
+                                    <action selector="login_action:" destination="BYZ-38-t0r" eventType="touchUpInside" id="9nC-dA-Q9O"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="GIg-cz-mDa">
+                                <rect key="frame" x="41.5" y="456" width="331" height="29"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <state key="normal" title="Non sei ancora registrato? Registrati"/>
+                                <connections>
+                                    <action selector="btn_goToRegistrazione:" destination="BYZ-38-t0r" eventType="touchUpInside" id="g6c-8k-KiG"/>
+                                </connections>
+                            </button>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="EDs-eO-yMo">
+                                <rect key="frame" x="41.5" y="257" width="331" height="29"/>
+                                <nil key="textColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                                <connections>
+                                    <action selector="email_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="sVg-lA-ar3"/>
+                                </connections>
+                            </textField>
+                        </subviews>
+                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="EDs-eO-yMo" firstAttribute="top" secondItem="rPx-e5-5Js" secondAttribute="bottom" constant="9.5" id="0lm-Ux-hIJ"/>
+                            <constraint firstItem="EDs-eO-yMo" firstAttribute="centerX" secondItem="rPx-e5-5Js" secondAttribute="centerX" id="7aX-JZ-QxC"/>
+                            <constraint firstItem="EDs-eO-yMo" firstAttribute="width" secondItem="rPx-e5-5Js" secondAttribute="width" multiplier="0.8" id="AGL-gX-0Jc"/>
+                            <constraint firstItem="ez2-ur-oMm" firstAttribute="top" secondItem="EDs-eO-yMo" secondAttribute="bottom" constant="29" id="BcS-lS-9M4"/>
+                            <constraint firstItem="ez2-ur-oMm" firstAttribute="centerX" secondItem="EDs-eO-yMo" secondAttribute="centerX" id="Db6-xf-9sk"/>
+                            <constraint firstItem="HCp-xd-WzD" firstAttribute="top" secondItem="ez2-ur-oMm" secondAttribute="bottom" constant="51.5" id="OzC-8B-io3"/>
+                            <constraint firstItem="rPx-e5-5Js" firstAttribute="height" secondItem="8bC-Xf-vdC" secondAttribute="height" multiplier="0.08" id="QF4-nK-Fae"/>
+                            <constraint firstItem="HCp-xd-WzD" firstAttribute="width" secondItem="ez2-ur-oMm" secondAttribute="width" id="Qb3-UX-xx6"/>
+                            <constraint firstItem="ez2-ur-oMm" firstAttribute="height" secondItem="EDs-eO-yMo" secondAttribute="height" id="REM-bF-tu7"/>
+                            <constraint firstItem="GIg-cz-mDa" firstAttribute="top" secondItem="HCp-xd-WzD" secondAttribute="bottom" constant="32.5" id="V67-S5-K39"/>
+                            <constraint firstItem="ez2-ur-oMm" firstAttribute="width" secondItem="EDs-eO-yMo" secondAttribute="width" id="WeC-oM-y9p"/>
+                            <constraint firstItem="HCp-xd-WzD" firstAttribute="centerX" secondItem="ez2-ur-oMm" secondAttribute="centerX" id="Y6b-26-7fb"/>
+                            <constraint firstItem="GIg-cz-mDa" firstAttribute="height" secondItem="HCp-xd-WzD" secondAttribute="height" id="ZOs-RH-lNM"/>
+                            <constraint firstItem="HCp-xd-WzD" firstAttribute="height" secondItem="ez2-ur-oMm" secondAttribute="height" id="Zyb-oe-GxJ"/>
+                            <constraint firstItem="EDs-eO-yMo" firstAttribute="height" secondItem="rPx-e5-5Js" secondAttribute="height" multiplier="0.4" id="bvR-MM-Ynw"/>
+                            <constraint firstItem="GIg-cz-mDa" firstAttribute="width" secondItem="HCp-xd-WzD" secondAttribute="width" id="eoY-bQ-bUE"/>
+                            <constraint firstItem="rPx-e5-5Js" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="132" id="gTZ-74-0lq"/>
+                            <constraint firstItem="rPx-e5-5Js" firstAttribute="centerX" secondItem="6Tk-OE-BBY" secondAttribute="centerX" id="i4F-zv-Yof"/>
+                            <constraint firstItem="rPx-e5-5Js" firstAttribute="width" secondItem="8bC-Xf-vdC" secondAttribute="width" id="qn5-pr-PzP"/>
+                            <constraint firstItem="GIg-cz-mDa" firstAttribute="centerX" secondItem="HCp-xd-WzD" secondAttribute="centerX" id="xPk-S9-3Hh"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                    </view>
+                    <connections>
+                        <outlet property="btn_goRegistrazione" destination="GIg-cz-mDa" id="VDW-uG-RVn"/>
+                        <outlet property="btn_login" destination="HCp-xd-WzD" id="deN-qY-5PI"/>
+                        <outlet property="textField_email" destination="EDs-eO-yMo" id="XZX-1g-RiD"/>
+                        <outlet property="textField_psw" destination="ez2-ur-oMm" id="w34-nC-8ws"/>
+                        <segue destination="IKj-oL-NzH" kind="show" identifier="segueToRegistrazione" id="0rh-cu-nYV"/>
+                        <segue destination="OGM-mh-ZDR" kind="show" identifier="segueToHomePage" id="zzg-bZ-kgT"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="47.826086956521742" y="20.758928571428569"/>
+        </scene>
+        <!--Home Page View Controller-->
+        <scene sceneID="LfR-us-POv">
+            <objects>
+                <viewController id="OGM-mh-ZDR" customClass="HomePageViewController" customModule="Tracciare_dispensa" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="HyV-Ff-gTZ">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                        <viewLayoutGuide key="safeArea" id="rpo-aC-rj6"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="kcU-HK-qj5" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="48" y="713"/>
+        </scene>
+        <!--Registrazione View Controller-->
+        <scene sceneID="sJp-9C-aL9">
+            <objects>
+                <viewController id="IKj-oL-NzH" customClass="RegistrazioneViewController" customModule="Tracciare_dispensa" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="2m5-cJ-byK">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="aWl-bQ-xPi">
+                                <rect key="frame" x="40" y="44" width="54" height="32"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                <state key="normal" title="Annulla"/>
+                                <connections>
+                                    <action selector="back:" destination="IKj-oL-NzH" eventType="touchUpInside" id="k2b-Rp-9Ne"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="REGISTRAZIONE" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4VA-u7-QMF">
+                                <rect key="frame" x="0.0" y="156" width="414" height="71.5"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="21"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="X1G-Rn-H2O">
+                                <rect key="frame" x="62" y="256" width="290" height="36"/>
+                                <nil key="textColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                                <connections>
+                                    <action selector="username_changed:" destination="IKj-oL-NzH" eventType="editingChanged" id="tU2-1s-anQ"/>
+                                </connections>
+                            </textField>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Bul-4b-Npt">
+                                <rect key="frame" x="62" y="321" width="290" height="36"/>
+                                <nil key="textColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                                <connections>
+                                    <action selector="email_changed:" destination="IKj-oL-NzH" eventType="editingChanged" id="pt2-c3-fvJ"/>
+                                </connections>
+                            </textField>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="lG0-bC-HJj">
+                                <rect key="frame" x="62" y="441" width="290" height="36"/>
+                                <nil key="textColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                                <connections>
+                                    <action selector="pswConfirm_changed:" destination="IKj-oL-NzH" eventType="editingChanged" id="kcs-XB-3BY"/>
+                                </connections>
+                            </textField>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="659-OB-HR8">
+                                <rect key="frame" x="62" y="383" width="290" height="35.5"/>
+                                <nil key="textColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                                <connections>
+                                    <action selector="psw_changed:" destination="IKj-oL-NzH" eventType="editingChanged" id="7ck-mQ-A0w"/>
+                                </connections>
+                            </textField>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SpG-G7-tK3">
+                                <rect key="frame" x="62" y="524" width="290" height="36"/>
+                                <color key="backgroundColor" red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="23"/>
+                                <state key="normal" title="REGISTRAMI">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                                <connections>
+                                    <action selector="btn_registrazione_touchUp:" destination="IKj-oL-NzH" eventType="touchUpInside" id="hH6-m7-YyS"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="X1G-Rn-H2O" firstAttribute="centerX" secondItem="4VA-u7-QMF" secondAttribute="centerX" id="0DJ-dk-vaD"/>
+                            <constraint firstItem="Bul-4b-Npt" firstAttribute="top" secondItem="X1G-Rn-H2O" secondAttribute="bottom" constant="29" id="2ZD-Ob-ufv"/>
+                            <constraint firstItem="lG0-bC-HJj" firstAttribute="height" secondItem="659-OB-HR8" secondAttribute="height" id="45C-py-Hr7"/>
+                            <constraint firstItem="659-OB-HR8" firstAttribute="top" secondItem="Bul-4b-Npt" secondAttribute="bottom" constant="26" id="7hP-HC-4TI"/>
+                            <constraint firstItem="659-OB-HR8" firstAttribute="height" secondItem="Bul-4b-Npt" secondAttribute="height" id="95x-FR-hND"/>
+                            <constraint firstItem="659-OB-HR8" firstAttribute="width" secondItem="Bul-4b-Npt" secondAttribute="width" id="AkB-fe-UYI"/>
+                            <constraint firstItem="X1G-Rn-H2O" firstAttribute="top" secondItem="4VA-u7-QMF" secondAttribute="bottom" constant="28.5" id="Bej-FQ-UUu"/>
+                            <constraint firstItem="SpG-G7-tK3" firstAttribute="centerX" secondItem="lG0-bC-HJj" secondAttribute="centerX" id="DcC-SR-la2"/>
+                            <constraint firstItem="4VA-u7-QMF" firstAttribute="centerX" secondItem="R72-MP-VqV" secondAttribute="centerX" id="MVc-Ef-Myh"/>
+                            <constraint firstItem="lG0-bC-HJj" firstAttribute="width" secondItem="659-OB-HR8" secondAttribute="width" id="RVA-Py-o6Y"/>
+                            <constraint firstItem="SpG-G7-tK3" firstAttribute="width" secondItem="lG0-bC-HJj" secondAttribute="width" id="Sgq-b1-oVo"/>
+                            <constraint firstItem="4VA-u7-QMF" firstAttribute="width" secondItem="2m5-cJ-byK" secondAttribute="width" id="Sus-oV-07B"/>
+                            <constraint firstItem="SpG-G7-tK3" firstAttribute="height" secondItem="lG0-bC-HJj" secondAttribute="height" id="UPE-p9-2rr"/>
+                            <constraint firstItem="lG0-bC-HJj" firstAttribute="top" secondItem="659-OB-HR8" secondAttribute="bottom" constant="22.5" id="UYd-pw-FMx"/>
+                            <constraint firstItem="aWl-bQ-xPi" firstAttribute="leading" secondItem="R72-MP-VqV" secondAttribute="leading" constant="40" id="WU7-db-OWh"/>
+                            <constraint firstItem="SpG-G7-tK3" firstAttribute="top" secondItem="lG0-bC-HJj" secondAttribute="bottom" constant="47" id="XbL-di-3Dz"/>
+                            <constraint firstItem="Bul-4b-Npt" firstAttribute="height" secondItem="X1G-Rn-H2O" secondAttribute="height" id="aIJ-hf-POa"/>
+                            <constraint firstItem="659-OB-HR8" firstAttribute="centerX" secondItem="Bul-4b-Npt" secondAttribute="centerX" id="ddY-Jv-V0w"/>
+                            <constraint firstItem="4VA-u7-QMF" firstAttribute="top" secondItem="R72-MP-VqV" secondAttribute="top" constant="112" id="h4S-jx-Ubc"/>
+                            <constraint firstItem="aWl-bQ-xPi" firstAttribute="top" secondItem="R72-MP-VqV" secondAttribute="top" id="hm3-l7-WAX"/>
+                            <constraint firstItem="lG0-bC-HJj" firstAttribute="centerX" secondItem="659-OB-HR8" secondAttribute="centerX" id="mQK-Tb-Zjb"/>
+                            <constraint firstItem="X1G-Rn-H2O" firstAttribute="width" secondItem="4VA-u7-QMF" secondAttribute="width" multiplier="0.7" id="rHJ-eB-7Bj"/>
+                            <constraint firstItem="Bul-4b-Npt" firstAttribute="centerX" secondItem="X1G-Rn-H2O" secondAttribute="centerX" id="tGi-Ya-AKg"/>
+                            <constraint firstItem="X1G-Rn-H2O" firstAttribute="height" secondItem="4VA-u7-QMF" secondAttribute="height" multiplier="0.5" id="tPu-qT-M9o"/>
+                            <constraint firstItem="Bul-4b-Npt" firstAttribute="width" secondItem="X1G-Rn-H2O" secondAttribute="width" id="tjD-og-xZo"/>
+                            <constraint firstItem="4VA-u7-QMF" firstAttribute="height" secondItem="2m5-cJ-byK" secondAttribute="height" multiplier="0.08" id="yKd-hl-cQa"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="R72-MP-VqV"/>
+                    </view>
+                    <connections>
+                        <outlet property="btn_back" destination="aWl-bQ-xPi" id="6oe-hD-qcD"/>
+                        <outlet property="btn_registrazione" destination="SpG-G7-tK3" id="Kp0-Bs-eE9"/>
+                        <outlet property="textField_confirmPSW" destination="lG0-bC-HJj" id="d0C-6B-JIS"/>
+                        <outlet property="textField_email" destination="Bul-4b-Npt" id="mQR-0R-t8b"/>
+                        <outlet property="textField_psw" destination="659-OB-HR8" id="cFu-oT-pEn"/>
+                        <outlet property="textField_username" destination="X1G-Rn-H2O" id="JRO-Ao-S3f"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="HEt-88-sxz" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="844.92753623188412" y="20.758928571428569"/>
+        </scene>
+    </scenes>
+</document>

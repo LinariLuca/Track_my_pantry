@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+__MACOSX/
+
+# Xcode: personal settings and build output (they contain the name of the Mac user)
+xcuserdata/
+*.xcuserstate
+build/
+DerivedData/

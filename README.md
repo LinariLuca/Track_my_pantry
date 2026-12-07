@@ -1,61 +1,69 @@
 # 📱 Track My Pantry
 
-**Track My Pantry** is an iOS application designed to help users easily manage and track the contents of their pantry.  
-This project was developed using **Swift** and **Xcode**, and demonstrates the use of `UIViewController`, `Storyboard` interfaces, and asset management.
+**Track My Pantry** is an iOS app prototype, born as a project for a university mobile-applications course (LAM), that aims to help users track the contents of their pantry.
+It is written in **Swift** with **UIKit** and **Storyboards** in Xcode.
 
 ---
 
-## 🚀 Features
+## 🚧 Project status
 
-✅ User registration and authentication interface  
-✅ Home page to visualize pantry contents  
-✅ Simple UI to add, edit, and delete items  
-✅ App icons and assets included  
-✅ Unit tests and UI tests provided
+The app is a **work in progress**. What is implemented today:
+
+✅ **Login screen**, with checks on email and password before the request is sent
+✅ **Registration screen**: username, email, password and password confirmation, each with its own validation rules (username of at least 4 characters with letters and `_`; password of at least 6 characters with an uppercase letter, a lowercase letter, a number and a special character)
+✅ Navigation between login, registration and the home page, with alerts that explain what is wrong
+✅ Test targets (unit and UI) created by Xcode
+
+⏳ **Not implemented yet:** the home page is an empty screen, so adding, editing and deleting pantry items is still to do.
+
+⚠️ Login and registration talk to a server of the university lab (`lam21.iot-prism-lab.cs.unibo.it`) made available for the course. That server may no longer be online, so these requests can fail even though the app itself builds and runs.
 
 ---
 
 ## 📂 Project Structure
 
-- `Tracciare_dispensa/` – Main app source files
-  - `AppDelegate.swift` – Application lifecycle management
-  - `Info.plist` – App configuration
+- `Tracciare_dispensa.xcodeproj` – Xcode project
+- `Tracciare_dispensa/` – App source files
+  - `AppDelegate.swift` – Application lifecycle
+  - `FileController/ViewController.swift` – Login
+  - `FileController/RegistrazioneViewController.swift` – Registration
+  - `FileController/HomePageViewController.swift` – Home page (placeholder)
+  - `Base.lproj/Main.storyboard`, `LaunchScreen.storyboard` – Screens
   - `Assets.xcassets` – App icons and resources
-  - `Base.lproj/Main.storyboard` – Main user interface
-  - `Base.lproj/LaunchScreen.storyboard` – Launch screen UI
-  - `FileController/` – Custom view controllers:
-    - `HomePageViewController.swift`
-    - `RegistrazioneViewController.swift`
-    - `ViewController.swift`
-- `Tracciare_dispensa.xcodeproj` – Xcode project file
-- `Tracciare_dispensaTests/` – Unit test targets
-- `Tracciare_dispensaUITests/` – UI test targets
+  - `Info.plist` – App configuration
+- `Tracciare_dispensaTests/` – Unit test target
+- `Tracciare_dispensaUITests/` – UI test target
 
 ---
 
 ## ⚙️ Requirements
 
-- macOS with Xcode installed
-- Swift 5
-- iOS 13.0 or later
+- A Mac with **Xcode** (a recent version may offer to update the project settings: accept)
+- iOS 12.1 or later (deployment target of the project)
 
 ---
 
 ## 💡 Getting Started
 
-1. Clone this repository ==> **https://github.com/LinariLuca/Track_my_pantry.git**
-2. Open the project in Xcode: ==> **open Tracciare_dispensa.xcodeproj**
-3. Select your preferred simulator or connected device.
-4. Build and run the project (⌘ + R).
+1. Clone this repository: `git clone https://github.com/LinariLuca/Track_my_pantry.git`
+2. Open the project: `open Tracciare_dispensa.xcodeproj`
+3. Select a simulator or a connected device
+4. Build and run (⌘ + R)
 
 ---
 
 ## 🧪 Testing
 
-To run unit and UI tests:
+1. In Xcode choose the **Tracciare_dispensa** scheme
+2. Press ⌘ + U (or **Product > Test**)
 
-1. In Xcode, select the **Track My Pantry** scheme.
-2. Press (⌘ + U) or select **Product > Test**.
+---
+
+## 📌 Future work / possible improvements
+
+1. Build the home page: list, add, edit and delete pantry items
+2. Send the login and registration data in a safe, encoded way
+3. Keep the user logged in (secure token storage)
 
 ---
 
