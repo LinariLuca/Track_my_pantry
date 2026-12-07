@@ -26,6 +26,8 @@ class RegistrazioneViewController: UIViewController {
         self.textField_email.placeholder = "Inserisci l'email dell'account"
         self.textField_psw.placeholder = "Inserisci la password dell'account"
         self.textField_confirmPSW.placeholder = "Reinserisci la password per verifica"
+        self.textField_psw.isSecureTextEntry = true // hide the passwords while typing
+        self.textField_confirmPSW.isSecureTextEntry = true
         self.btn_registrazione.isHidden = false
         
         btn_registrazione.layer.masksToBounds = true
@@ -93,7 +95,12 @@ class RegistrazioneViewController: UIViewController {
         guard let email10: String = self.textField_email.text else {fatalError()}
         guard let psw10: String = self.textField_psw.text else {fatalError()}
         
-        let strPOST = "username=\(user10)&email=\(email10)&password=\(psw10)";
+        // Percent-encode every value: characters such as & = + or spaces must not change the request.
+        let allowed = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
+        let userSafe = user10.addingPercentEncoding(withAllowedCharacters: allowed) ?? ""
+        let emailSafe = email10.addingPercentEncoding(withAllowedCharacters: allowed) ?? ""
+        let pswSafe = psw10.addingPercentEncoding(withAllowedCharacters: allowed) ?? ""
+        let strPOST = "username=\(userSafe)&email=\(emailSafe)&password=\(pswSafe)";
         
         richiesta.httpBody = strPOST.data(using: String.Encoding.utf8);
         
@@ -110,7 +117,7 @@ class RegistrazioneViewController: UIViewController {
             
             // Converti i dati di risposta HTTP in una stringa
             if let data1 = data1, let responseMex = String(data: data1, encoding: .utf8) {
-                print(responseMex)
+                // The raw response is not printed: it may contain account data.
                 if(responseMex.contains("id")){
                     print("OK")
                     y = true
@@ -152,8 +159,7 @@ class RegistrazioneViewController: UIViewController {
                     
                     let decoder = JSONDecoder.init()
                     let profiloLogin: strutturaRegistrazione = try decoder.decode(strutturaRegistrazione.self, from: data1)
-                    print("ID",profiloLogin.id)
-                    print("USERNAME",profiloLogin.username)
+                    _ = profiloLogin // account data is not printed
                     
                 } catch let e{
                     print(e)

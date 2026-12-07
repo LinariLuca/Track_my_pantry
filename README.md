@@ -62,8 +62,8 @@ The app is a **work in progress**. What is implemented today:
 ## 📌 Future work / possible improvements
 
 1. Build the home page: list, add, edit and delete pantry items
-2. Send the login and registration data in a safe, encoded way
-3. Keep the user logged in (secure token storage)
+2. Send the data as JSON over the course server API, once it is available again
+3. Keep the user logged in (token in the Keychain)
 
 ---
 

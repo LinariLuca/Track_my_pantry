@@ -15,6 +15,7 @@ class ViewController: UIViewController {
         super.viewDidLoad()
         self.textField_email.placeholder = "Inserisci email dell'account"
         self.textField_psw.placeholder = "Inserisci password dell'account"
+        self.textField_psw.isSecureTextEntry = true // hide the password while typing
         self.btn_login.layer.masksToBounds = true
         self.btn_login.layer.cornerRadius = 20
     }
@@ -76,7 +77,11 @@ class ViewController: UIViewController {
         guard let emailUtente = self.textField_email.text else {return}
         guard let passwordUtente = self.textField_psw.text else {return}
         
-        let postString = "email=\(emailUtente)&password=\(passwordUtente)";
+        // Percent-encode every value: characters such as & = + or spaces in a password must not change the request.
+        let allowed = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
+        let emailSafe = emailUtente.addingPercentEncoding(withAllowedCharacters: allowed) ?? ""
+        let passwordSafe = passwordUtente.addingPercentEncoding(withAllowedCharacters: allowed) ?? ""
+        let postString = "email=\(emailSafe)&password=\(passwordSafe)";
         
         request.httpBody = postString.data(using: String.Encoding.utf8);
         
@@ -88,7 +93,7 @@ class ViewController: UIViewController {
             
             //########
             if let data = data, let rispostaAPI = String(data: data, encoding: .utf8) {
-                print(rispostaAPI)
+                // The raw response is not printed: it contains the access token.
                 if(rispostaAPI.contains("accessToken")){
                     DispatchQueue.main.async {
                         print("🦋")
@@ -112,7 +117,7 @@ class ViewController: UIViewController {
                 do{
                     let decoder = JSONDecoder.init()
                     let gettone: Token = try decoder.decode(Token.self, from: data)
-                    print(gettone.accessToken)
+                    _ = gettone // the token is never printed; keep it in memory (or the Keychain) only
                 } catch let e{
                     print(e)
                 }
